@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tractomera | A 3D atlas of the brain's wiring</title>
+<meta name="description" content="Tractomera is Mac software that draws the brain's white-matter pathways in three dimensions. In development, for teaching and research.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2A323D">
+<meta property="og:title" content="Tractomera">
+<meta property="og:description" content="A 3D atlas of the brain's wiring, for the Mac. In development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tractomera.com/">
+<meta property="og:image" content="https://tractomera.com/tractomera-app.jpg">
+<link rel="canonical" href="https://tractomera.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232A33'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F0A93B' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F0A93B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #2A323D;      /* page ground: the app's own slate, a step deeper */
+    --well: #222932;       /* the band behind the app picture */
+    --paper: #EEF1F4;      /* text */
+    --mist: #A9B4C0;       /* secondary text */
+    --rule: rgba(238, 241, 244, 0.14);
+    --amber: #F0A93B;      /* the app's one accent: the thing you picked */
+    --gutter: clamp(1.25rem, 6vw, 5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--slate);
+    color: var(--paper);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Header */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+  }
+  .wordmark {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  /* the app's own mark: an amber ring with a filled center */
+  .ring {
+    position: relative;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 0.16rem solid var(--amber);
+    border-radius: 50%;
+  }
+  .ring::after {
+    content: "";
+    position: absolute;
+    inset: 0.19rem;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+  .status {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--mist);
+  }
+
+  /* Hero */
+  .hero { padding-top: clamp(2rem, 7vw, 5.5rem); }
+  .hero h1 {
+    margin: 0;
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
+    max-width: 39rem;
+    font-size: 1.15em;
+    line-height: 1.5;
+    color: var(--paper);
+  }
+
+  /* The app itself, as large as the window allows */
+  .shot {
+    margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--rule);
+    background: var(--well);
+    box-shadow: 0 2rem 4rem -1.5rem rgba(0, 0, 0, 0.55);
+  }
+  .shot figcaption {
+    margin-top: 0.9rem;
+    max-width: 44rem;
+    font-size: 0.9375rem;
+    color: var(--mist);
+  }
+
+  /* Facts */
+  .facts {
+    margin: clamp(3rem, 8vw, 6rem) 0 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: minmax(9rem, 16rem) minmax(0, 40rem);
+    gap: 0.25rem 2rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--rule);
+  }
+  .fact dt { font-weight: 600; }
+  .fact dd { margin: 0; color: var(--paper); }
+  .fact a {
+    color: var(--amber);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .fact a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Footer */
+  .colophon {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--mist);
+  }
+  .colophon p { margin: 0; max-width: 60rem; }
+  .colophon .line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 40rem) {
+    .fact { grid-template-columns: 1fr; }
+    .shot { margin-inline: calc(var(--gutter) * -0.5); }
+    .shot figcaption { padding-inline: calc(var(--gutter) * 0.5); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <p class="wordmark"><span class="ring" aria-hidden="true"></span>Tractomera</p>
+    <p class="status">In development</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A 3D atlas of the brain's wiring, for the Mac.</h1>
+      <p class="lede">Tractomera is desktop software that draws the brain's white-matter pathways in three dimensions. Pick a pathway and it shows where the fibers run, which regions they join, and what published studies say about it.</p>
+
+      <figure class="shot">
+        <img src="tractomera-app.jpg" width="1400" height="900" alt="The Tractomera window: a glass brain seen from the left, with the left arcuate fasciculus lit in blue and green and a card listing its length, the regions it joins and notes from published papers.">
+        <figcaption>The app showing the left arcuate fasciculus, a pathway that joins the frontal and temporal lobes.</figcaption>
+      </figure>
+    </section>
+
+    <dl class="facts">
+      <div class="fact">
+        <dt>What it is</dt>
+        <dd>A Mac app. It shows more than 100 fiber pathways, the brain structures they connect and the networks they form. You can search by name, or ask a question by typing or talking.</dd>
+      </div>
+      <div class="fact">
+        <dt>Who it is for</dt>
+        <dd>Neurologists, trainees and students who want to see how the pathways run instead of memorizing lists.</dd>
+      </div>
+      <div class="fact">
+        <dt>What it is built on</dt>
+        <dd>Open research data. The pathways are the average of 1,065 healthy young adults from the Human Connectome Project, not patients.</dd>
+      </div>
+      <div class="fact">
+        <dt>Where it stands</dt>
+        <dd>In development. Tractomera is for teaching and research. It is not a medical device and is not for diagnosis.</dd>
+      </div>
+      <div class="fact">
+        <dt>Who is behind it</dt>
+        <dd>Tractomera was started in 2026 by Azam Tolla, DO, a board-certified neurologist.</dd>
+      </div>
+      <div class="fact">
+        <dt>Contact</dt>
+        <dd><a href="mailto:hello@tractomera.com">hello@tractomera.com</a></dd>
+      </div>
+    </dl>
+  </main>
+
+  <footer class="colophon">
+    <div class="line">
+      <span>© 2026 Tractomera</span>
+      <span>Toledo, Ohio</span>
+    </div>
+    <p>Tract atlas: Yeh, 2022 (HCP-1065), CC BY-SA 4.0. Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657), funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research, and by the McDonnell Center for Systems Neuroscience at Washington University.</p>
+  </footer>
+
+</div>
+</body>
+</html>
